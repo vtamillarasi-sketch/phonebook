@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phonebook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="white" width="32" height="32">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75C2.25 5.507 3.257 4.5 4.5 4.5h15a2.25 2.25 0 012.25 2.25v10.5A2.25 2.25 0 0119.5 19.5h-15A2.25 2.25 0 012.25 17.25V6.75zM6 8.25h.008v.008H6V8.25zm0 3h.008v.008H6v-.008zm0 3h.008v.008H6v-.008zm4.5-6H18M10.5 11.25H18m-7.5 3H18" />
+        </svg>
+        Phonebook
+      </h1>
+    </header>
+
+    <div class="content">
+      <!-- Search -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by name or phone..." />
+        <button class="btn btn-primary" id="searchBtn">Search</button>
+      </div>
+
+      <!-- Add Contact -->
+      <div class="form-section">
+        <h2 id="formTitle">Add New Contact</h2>
+        <div id="messageBox"></div>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Contact</button>
+          <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Cancel</button>
+        </form>
+      </div>
+
+      <!-- Contacts -->
+      <div class="contacts-section">
+        <h2>All Contacts (<span id="contactCount">0</span>)</h2>
+        <div id="contactList" class="contact-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="searchModal" class="modal">
+    <div class="modal-content">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMessage"></p>
+      <button class="btn btn-primary" onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
